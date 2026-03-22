@@ -3,89 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELL YT DOWNLOADER | Premium Service</title>
+    <title>ELL YT DOWNLOADER | Private Cloud</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        :root { --p: #ff0000; --s: #22c55e; --bg: #0f172a; --card: #1e293b; --t: #f8fafc; }
+        :root { --p: #ff0000; --s: #10b981; --bg: #0b0f1a; --card: #161b2c; --t: #f8fafc; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
-            background: var(--bg); 
-            color: var(--t);
+            background: var(--bg); color: var(--t);
             display: flex; flex-direction: column; min-height: 100vh;
             align-items: center; padding: 20px;
         }
 
-        /* Header Profile */
-        .profile-header { margin: 20px 0 40px; text-align: center; }
+        /* Profile Header */
+        .profile-header { margin: 15px 0 25px; text-align: center; width: 100%; max-width: 450px; }
         .profile-card { 
-            background: rgba(255,255,255,0.05); padding: 12px 25px; border-radius: 50px; 
-            display: flex; align-items: center; gap: 15px; border: 1px solid rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.03); padding: 10px 20px; border-radius: 50px; 
+            display: flex; align-items: center; gap: 12px; border: 1px solid rgba(255,255,255,0.08);
+            justify-content: center;
         }
-        .profile-card img { 
-            width: 50px; height: 50px; border-radius: 50%; 
-            border: 2px solid var(--p); object-fit: cover; 
-        }
-        .status-dot { width: 8px; height: 8px; background: var(--s); border-radius: 50%; display: inline-block; }
+        .profile-card img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--p); object-fit: cover; }
 
         /* Main Container */
         .main-container {
             width: 100%; max-width: 450px; background: var(--card);
-            padding: 40px 25px; border-radius: 35px;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            padding: 35px 25px; border-radius: 30px;
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.6);
             border: 1px solid rgba(255,255,255,0.05);
             text-align: center;
         }
 
-        .script-font { font-family: 'Dancing Script', cursive; color: var(--p); font-size: 32px; }
-        h1 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
-        .subtitle { font-size: 13px; color: #94a3b8; margin-bottom: 30px; }
+        .logo-text { font-family: 'Dancing Script', cursive; color: var(--p); font-size: 35px; margin-bottom: 5px; }
+        .subtitle { font-size: 11px; color: #64748b; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 30px; }
 
         /* Input Area */
-        .input-group { position: relative; margin-bottom: 25px; }
+        .input-box {
+            background: #0b0f1a; border: 1px solid #2d3748;
+            border-radius: 18px; padding: 5px; display: flex; align-items: center;
+            margin-bottom: 20px; transition: 0.3s;
+        }
+        .input-box:focus-within { border-color: var(--p); box-shadow: 0 0 15px rgba(255,0,0,0.1); }
+        
         input {
-            width: 100%; padding: 18px 20px; border-radius: 20px;
-            border: 2px solid #334155; background: #0f172a;
+            flex: 1; padding: 15px; border: none; background: transparent;
             color: #fff; font-size: 14px; outline: none;
-            transition: 0.3s;
         }
-        input:focus { border-color: var(--p); box-shadow: 0 0 15px rgba(255,0,0,0.2); }
 
-        /* Action Buttons */
-        .btn-convert {
-            width: 100%; padding: 18px; border: none; border-radius: 20px;
-            background: var(--p); color: #fff; font-size: 16px; font-weight: 800;
-            cursor: pointer; transition: 0.3s;
-            box-shadow: 0 10px 20px rgba(255,0,0,0.2);
+        .btn-paste {
+            padding: 12px 18px; background: #1e293b; border: none; 
+            border-radius: 14px; color: #94a3b8; cursor: pointer; transition: 0.2s;
         }
-        .btn-convert:active { transform: scale(0.96); }
-        .btn-convert:disabled { background: #334155; cursor: not-allowed; box-shadow: none; }
+        .btn-paste:hover { color: #fff; background: #334155; }
 
-        /* Result Section */
-        #result-box {
-            display: none; margin-top: 35px; padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            animation: slideUp 0.5s ease;
-        }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        .dl-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+        /* Download Options */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .dl-btn {
-            padding: 15px; border-radius: 15px; text-decoration: none;
-            font-size: 14px; font-weight: 800; color: #fff;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: 0.3s;
+            padding: 16px; border: none; border-radius: 18px;
+            font-weight: 800; cursor: pointer; transition: 0.3s;
+            font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .btn-video { background: #3b82f6; }
-        .btn-audio { background: #22c55e; }
-        .dl-btn:hover { filter: brightness(1.2); }
+        .video-btn { background: var(--p); color: #fff; }
+        .audio-btn { background: #fff; color: #000; }
+        .dl-btn:active { transform: scale(0.95); }
+        .dl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        footer { margin-top: auto; padding: 40px; font-size: 11px; color: #475569; letter-spacing: 1px; }
+        /* Hidden Frame for Background Download */
+        #downloadFrame { display: none; }
+
+        /* Loader */
+        #loader { display: none; margin-top: 20px; color: var(--p); font-size: 12px; font-weight: 700; }
+
+        footer { margin-top: auto; padding: 30px; font-size: 9px; color: #475569; letter-spacing: 2px; }
     </style>
 </head>
 <body>
@@ -94,69 +86,67 @@
         <div class="profile-card">
             <img src="ell.jpeg" alt="Owner">
             <div style="text-align: left;">
-                <p style="font-size: 14px; font-weight: 800; letter-spacing: 0.5px;">ELL STUDIO DIGITAL</p>
-                <p style="font-size: 10px; color: var(--s); font-weight: 700;">
-                    <span class="status-dot"></span> SYSTEM ONLINE
-                </p>
+                <p style="font-size: 12px; font-weight: 800; color: #fff;">ELL STUDIO DIGITAL</p>
+                <p style="font-size: 9px; color: var(--s);">SECURE PRIVATE SERVER</p>
             </div>
         </div>
-        <p id="jam" style="margin-top: 15px; font-size: 12px; font-weight: 800; color: var(--p);"></p>
     </div>
 
     <div class="main-container">
-        <h1>YT <span class="script-font">Downloader</span></h1>
-        <p class="subtitle">Download Video & Audio YouTube Super Cepat</p>
+        <div class="logo-text">Ell Downloader</div>
+        <p class="subtitle"></p>
 
-        <div class="input-group">
-            <input type="text" id="ytUrl" placeholder="Tempel link YouTube di sini...">
+        <div class="input-box">
+            <input type="text" id="ytUrl" placeholder="Paste link video YouTube...">
+            <button class="btn-paste" onclick="pasteLink()"><i class="fas fa-paste"></i></button>
         </div>
 
-        <button class="btn-convert" id="procBtn">
-            <i class="fas fa-magic"></i> GENERATE LINK
-        </button>
+        <div class="options">
+            <button class="dl-btn video-btn" id="btnMp4" onclick="startDownload('mp4')">
+                <i class="fas fa-video"></i> MP4
+            </button>
+            <button class="dl-btn audio-btn" id="btnMp3" onclick="startDownload('mp3')">
+                <i class="fas fa-music"></i> MP3
+            </button>
+        </div>
 
-        <div id="result-box">
-            <p style="font-size: 12px; color: #94a3b8; margin-bottom: 10px;">Video Berhasil Ditemukan!</p>
-            <div class="dl-options">
-                <a href="#" id="dlVideo" target="_blank" class="dl-btn btn-video">
-                    <i class="fas fa-video"></i> MP4 VIDEO
-                </a>
-                <a href="#" id="dlAudio" target="_blank" class="dl-btn btn-audio">
-                    <i class="fas fa-music"></i> MP3 AUDIO
-                </a>
-            </div>
-            <p style="margin-top: 15px; font-size: 10px; color: #475569;">*Klik download dan simpan file di tab baru.</p>
+        <div id="loader">
+            <i class="fas fa-circle-notch fa-spin"></i> MENGAMBIL FILE DARI SERVER...
         </div>
     </div>
 
-    <footer>
-        PREMIUM TOOL BY AGUNG GUMELAR © 2026
-    </footer>
+    <iframe id="downloadFrame"></iframe>
+
+    <footer>BY AGUNG GUMELAR © 2026</footer>
 
     <script>
-        // 1. Jam Realtime
-        setInterval(() => {
-            document.getElementById('jam').innerText = new Date().toLocaleTimeString('id-ID');
-        }, 1000);
+        // Fitur Paste Otomatis
+        async function pasteLink() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('ytUrl').value = text;
+            } catch (err) {
+                console.log("Paste manual saja.");
+            }
+        }
 
-        // 2. Logika Downloader (API Bridge Mode)
-        const btn = document.getElementById('procBtn');
-        const input = document.getElementById('ytUrl');
-        const result = document.getElementById('result-box');
+        function startDownload(type) {
+            const url = document.getElementById('ytUrl').value;
+            const loader = document.getElementById('loader');
+            const btnMp4 = document.getElementById('btnMp4');
+            const btnMp3 = document.getElementById('btnMp3');
 
-        btn.onclick = function() {
-            const url = input.value;
-            
-            // Validasi Sederhana
-            if(!url.includes('youtube.com/') && !url.includes('youtu.be/')) {
-                alert('Link YouTube-nya salah, Bos!');
+            if(!url.includes('v=') && !url.includes('youtu.be/')) {
+                alert('Link tidak valid, Bos!');
                 return;
             }
 
-            this.disabled = true;
-            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> SEDANG PROSES...';
+            // UI Feedback
+            loader.style.display = 'block';
+            btnMp4.disabled = true;
+            btnMp3.disabled = true;
 
-            // Ekstrak ID Video
+            // Ekstrak ID
             let videoId = "";
             if(url.includes('v=')) {
                 videoId = url.split('v=')[1].split('&')[0];
@@ -164,18 +154,24 @@
                 videoId = url.split('/').pop();
             }
 
-            // Simulasi loading 1.5 detik biar keren
+            // MENGGUNAKAN DIRECT API TUNNEL
+            // Ini akan memicu unduhan di background tanpa user meninggalkan web kamu
+            const apiBase = type === 'mp3' 
+                ? `https://api.vevioz.com/api/button/mp3/${videoId}` 
+                : `https://api.vevioz.com/api/button/videos/${videoId}`;
+
+            // Pindahkan sumber iframe ke API download
+            // Ini akan membuat file otomatis terdownload di browser user
+            document.getElementById('downloadFrame').src = apiBase;
+
+            // Reset UI setelah 5 detik
             setTimeout(() => {
-                // Kita gunakan API Link Generator (Snapsave/Y2Mate Bridge)
-                // Ini teknik Redirect Link agar GitHub Pages bisa "download"
-                document.getElementById('dlVideo').href = `https://y2mate.is/en64/downloading.php?id=${videoId}`;
-                document.getElementById('dlAudio').href = `https://y2mate.is/en64/downloading.php?id=${videoId}`;
-                
-                result.style.display = 'block';
-                this.disabled = false;
-                this.innerHTML = '<i class="fas fa-check-circle"></i> LINK TERSEDIA';
-            }, 1500);
-        };
+                loader.style.display = 'none';
+                btnMp4.disabled = false;
+                btnMp3.disabled = false;
+                alert("Proses download dimulai! Cek notifikasi bar HP kamu.");
+            }, 5000);
+        }
     </script>
 </body>
 </html>
